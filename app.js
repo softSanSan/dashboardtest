@@ -82,7 +82,7 @@ const adviceCorrectByTrial={T01:true,T02:true,T03:false,T04:true,T05:true,T06:tr
 function answerValues(selected){return Array.isArray(selected)?selected: selected?[selected]:[]}
 function optionsFor(t,selected){const values=answerValues(selected);return `<div class="answer-options multi-select">${t.services.map(s=>`<label class="answer-option"><input type="checkbox" name="answer" value="${s}" ${values.includes(s)?'checked':''}>${s}</label>`).join('')}</div>`}
 function options(selected){return optionsFor(current(),selected)}
-function recommendationText(t){const d=data.datasets.find(x=>x.id===t.dataset),rec=(t.id==='T03'||t.id==='T07')?t.services.slice(0,2):taskAnswer(t);const details=rec.map(s=>{const l=d.stats[`${s}_load`]?.delta||0,v=d.stats[`${s}_latency`]?.delta||0;return `${s} (latency ${v>=0?'increased':'did not increase'}, load ${l<=0?'decreased':'did not decrease'})`}).join('; ');return `Analysis: ${details}. Recommendation: select ${rec.join(' and ')}.`}
+function recommendationText(t){const rec=(t.id==='T03'||t.id==='T07')?t.services.slice(0,2):taskAnswer(t);return `I recommend ${rec.join(' and ')}.`}
 function renderTask(){
  renderProgress();const panel=$('#task-panel');
  if(stage==='ready'){panel.innerHTML='<div class="task-top"><span class="mini-label">TASK SIMULATION</span></div><h2>Learn the dashboard, then make your decisions.</h2><p class="task-question">You will first see how the dashboard is organised, complete two practice trials, and then continue to the formal trials.</p><button class="button primary full" id="open-setup">Set up and begin →</button>';$('#open-setup').onclick=()=>$('#setup-dialog').showModal();return}
